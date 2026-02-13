@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGazer Eye Tracker Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import WebGazer.js from official CDN -->
+    <script src="https://webgazer.cs.brown.edu/webgazer.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Permissions / Welcome Modal -->
+    <div id="permission-modal" class="modal">
+        <div class="modal-content">
+            <h2>Eye Tracker Prototype</h2>
+            <p>This application uses your webcam to track your eye movements.</p>
+            <p>Please grant camera access when prompted. No data is sent to a server; everything runs locally in your browser.</p>
+            <p class="error-message" id="camera-error" style="display: none; color: red;"></p>
+            <button id="start-btn">Start Calibration</button>
+        </div>
+    </div>
+
+    <!-- Calibration Overlay -->
+    <div id="calibration-overlay" class="overlay" style="display: none;">
+        <div class="calibration-instruction">
+            <h3>Calibration</h3>
+            <p>Click each red point 5 times while looking at it.</p>
+        </div>
+        <!-- 9 Calibration Points -->
+        <div class="calibration-point point-1" data-id="1"></div>
+        <div class="calibration-point point-2" data-id="2"></div>
+        <div class="calibration-point point-3" data-id="3"></div>
+        <div class="calibration-point point-4" data-id="4"></div>
+        <div class="calibration-point point-5" data-id="5"></div>
+        <div class="calibration-point point-6" data-id="6"></div>
+        <div class="calibration-point point-7" data-id="7"></div>
+        <div class="calibration-point point-8" data-id="8"></div>
+        <div class="calibration-point point-9" data-id="9"></div>
+    </div>
+
+    <!-- Eye Tracking Cursor -->
+    <div id="gaze-cursor"></div>
+
+    <!-- Controls -->
+    <div id="controls" style="display: none;">
+        <button id="restart-btn">Recalibrate</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    overflow: hidden; /* Prevent scrolling during calibration/usage */
+}
+
+/* Modal Styles */
+.modal {
+    display: flex; /* Centered */
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#start-btn, #restart-btn {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+#start-btn:hover, #restart-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Calibration Overlay */
+#calibration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1500;
+}
+
+.calibration-instruction {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.calibration-point {
+    width: 24px;
+    height: 24px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.calibration-point:active {
+    transform: scale(0.9);
+}
+
+/* Position points: 1-3 Top, 4-6 Middle, 7-9 Bottom */
+.point-1 { top: 20px; left: 20px; }
+.point-2 { top: 20px; left: 50%; transform: translateX(-50%); }
+.point-3 { top: 20px; right: 20px; }
+
+.point-4 { top: 50%; left: 20px; transform: translateY(-50%); }
+.point-5 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.point-6 { top: 50%; right: 20px; transform: translateY(-50%); }
+
+.point-7 { bottom: 20px; left: 20px; }
+.point-8 { bottom: 20px; left: 50%; transform: translateX(-50%); }
+.point-9 { bottom: 20px; right: 20px; }
+
+/* Override transform for points that have it */
+.point-2.calibration-point { transform: translateX(-50%); }
+.point-4.calibration-point { transform: translateY(-50%); }
+.point-5.calibration-point { transform: translate(-50%, -50%); }
+.point-6.calibration-point { transform: translateY(-50%); }
+.point-8.calibration-point { transform: translateX(-50%); }
+
+
+/* Cursor */
+#gaze-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 0, 0, 0.7); /* Red with some transparency */
+    border-radius: 50%;
+    pointer-events: none; /* Crucial: clicks must pass through */
+    z-index: 1000;
+    transform: translate(-50%, -50%); /* Center cursor on coordinate */
+    /* Starting off-screen */
+    left: -100px;
+    top: -100px;
+    border: 2px solid white;
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+/* Controls */
+#controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1100;
+}
